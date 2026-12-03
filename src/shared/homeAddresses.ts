@@ -145,12 +145,12 @@ export type RelayRefusal = z.infer<typeof relayRefusalSchema>;
  * paired, so none is kept; `connecting`; `ready`; `unreachable`, trying
  * again; `refused`, with the relay's word, trying again less often.
  */
-export const deviceRelaySchema = z.strictObject({
+export const relayStandingSchema = z.strictObject({
   at: dialAddressSchema,
   state: z.enum(["idle", "connecting", "ready", "unreachable", "refused"]),
   refused: relayRefusalSchema.optional(),
 });
-export type DeviceRelay = z.infer<typeof deviceRelaySchema>;
+export type RelayStanding = z.infer<typeof relayStandingSchema>;
 
 /**
  * Where devices find this Mac: its own private addresses right now, bridges
@@ -200,7 +200,7 @@ export const deviceAddressesSchema = z.strictObject({
    * (`home-relay`, docs/relay.md); absent while none is set. A view that
    * does not list the change is sent the answer without it.
    */
-  relay: deviceRelaySchema.optional(),
+  relay: relayStandingSchema.optional(),
 });
 export type DeviceAddresses = z.infer<typeof deviceAddressesSchema>;
 export type AddedAddress = NonNullable<DeviceAddresses["added"]>[number];

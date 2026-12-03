@@ -46,7 +46,7 @@ It proves the key devices are shown now, and makes the way out again under a new
 - **Trying again.**
   A dropped way out, or a relay that does not answer, is tried again after 1, 2, 5, 10 and 30 seconds, then every minute; a refusal waits a minute.
   The computer pings every 30 seconds, and lets go of a way out that has said nothing for two pings.
-- **Where it stands**, as Settings reads it: `idle` while no way out is kept, `connecting`, `ready`, `unreachable` and `refused` with the relay's word (`deviceRelaySchema`, `src/shared/devices.ts`).
+- **Where it stands**, as Settings reads it: `idle` while no way out is kept, `connecting`, `ready`, `unreachable` and `refused` with the relay's word (`relayStandingSchema`, `src/shared/devices.ts`).
 - **Telling devices.**
   The welcome names the relay while a way out is kept (`relay`), and a change of relay goes to every connected device on `inf:home:routes`.
 

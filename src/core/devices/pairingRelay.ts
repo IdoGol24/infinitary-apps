@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { type DeviceRelay, dialAddressSchema } from "@shared/devices";
+import { type RelayStanding, dialAddressSchema } from "@shared/devices";
 import { z } from "zod";
 import type { RelayLinkState } from "../connection/relayLink";
 
@@ -91,7 +91,7 @@ export class PairingRelay {
   }
 
   /** The relay as Settings -> Devices reads it, beside where devices find this computer. */
-  view(): { relay?: DeviceRelay } {
+  view(): { relay?: RelayStanding } {
     const at = this.at();
     if (!at) return {};
     const state = this.state;
